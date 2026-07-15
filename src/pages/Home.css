@@ -1,0 +1,28 @@
+.layout {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    overflow: hidden;
+  }
+
+  .sidebar,
+  .editor {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .sidebar-show-button {
+    display: flex;
+    align-items: flex-start;
+    padding: 4px;
+  }
+
+  .sidebar-show-button button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }

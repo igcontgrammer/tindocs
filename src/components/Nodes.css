@@ -1,0 +1,114 @@
+.file-tree {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Sub-árboles: sin margen extra, la indentación la da el padding de la fila */
+.file-tree .file-tree {
+  margin: 0;
+}
+
+.file-node {
+  list-style: none;
+}
+
+/*
+  Neutraliza el estilo global de <button> (App.css): sin caja, sin sombra,
+  ocupa todo el ancho y se comporta como una fila de árbol.
+*/
+.file-node__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.file-node__row:hover {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: transparent;
+}
+
+.file-node__row:active {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.file-node__row:focus-visible {
+  outline: 2px solid #396cd8;
+  outline-offset: -2px;
+}
+
+/* Chevron de expandir/colapsar. Reserva espacio incluso en archivos. */
+.file-node__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  flex: 0 0 14px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.file-node__chevron svg {
+  transition: transform 0.15s ease;
+}
+
+.file-node__chevron--open {
+  transform: rotate(90deg);
+}
+
+.file-node__icon {
+  flex: 0 0 auto;
+}
+
+.file-node__icon--folder {
+  color: #d99a00;
+}
+
+.file-node__icon--file {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.file-node__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  .file-node__row {
+    color: #f6f6f6;
+  }
+
+  .file-node__row:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .file-node__row:active {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .file-node__chevron {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .file-node__icon--folder {
+    color: #e3b341;
+  }
+
+  .file-node__icon--file {
+    color: rgba(255, 255, 255, 0.55);
+  }
+}
